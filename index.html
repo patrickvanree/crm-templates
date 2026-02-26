@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CRM Template Library</title>
+
+<style>
+:root{
+  --bg:#ffffff;
+  --ink:#172B4D;
+  --muted:#6B778C;
+  --line:#DFE1E6;
+  --soft:#F4F5F7;
+  --soft2:#FAFBFC;
+  --link:#0052CC;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background:var(--bg);
+  color:var(--ink);
+  height:100vh;
+  display:flex;
+}
+
+/* Layout */
+.sidebar{
+  width:280px;
+  border-right:1px solid var(--line);
+  background:var(--soft2);
+  padding:18px;
+  overflow-y:auto;
+}
+
+.content{
+  flex:1;
+  height:100vh;
+}
+
+iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+
+/* Tree */
+.tree ul{
+  list-style:none;
+  padding-left:16px;
+  margin:6px 0;
+}
+
+.tree li{
+  margin:6px 0;
+}
+
+.tree button{
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-size:14px;
+  color:var(--ink);
+  padding:4px 0;
+  text-align:left;
+  width:100%;
+}
+
+.tree button:hover{
+  color:var(--link);
+}
+
+.tree .folder{
+  font-weight:600;
+  color:var(--muted);
+}
+
+.tree .file{
+  padding-left:6px;
+}
+
+h2{
+  font-size:16px;
+  margin:0 0 10px;
+  font-weight:700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>CRM Templates</h2>
+
+  <div class="tree">
+
+    <ul>
+      <li>
+        <button class="folder" onclick="toggle('strategy')">▸ Strategie & Planning</button>
+        <ul id="strategy" style="display:none;">
+          <li><button class="file" onclick="loadPage('brief.html')">Campaign Brief</button></li>
+          <li><button class="file" onclick="loadPage('cross_channel.html')">Cross Channel Journey</button></li>
+          <li><button class="file" onclick="loadPage('Retrospective.html')">Retrospective</button></li>
+        </ul>
+      </li>
+
+      <li>
+        <button class="folder" onclick="toggle('build')">▸ Build & Technisch</button>
+        <ul id="build" style="display:none;">
+          <li><button class="file" onclick="loadPage('Build_Specification.html')">Build Specification</button></li>
+          <li><button class="file" onclick="loadPage('technical_documentation.html')">Technical Documentation</button></li>
+          <li><button class="file" onclick="loadPage('data_mapping.html')">Data Mapping</button></li>
+        </ul>
+      </li>
+
+      <li>
+        <button class="folder" onclick="toggle('qa')">▸ Testing & QA</button>
+        <ul id="qa" style="display:none;">
+          <li><button class="file" onclick="loadPage('qa_checklist.html')">QA Checklist</button></li>
+          <li><button class="file" onclick="loadPage('testing.html')">Testing Template</button></li>
+          <li><button class="file" onclick="loadPage('how_to.html')">How To</button></li>
+        </ul>
+      </li>
+
+    </ul>
+
+  </div>
+</div>
+
+<div class="content">
+  <iframe id="viewer" src="brief.html"></iframe>
+</div>
+
+<script>
+function loadPage(page){
+  document.getElementById("viewer").src = page;
+}
+
+function toggle(id){
+  const el = document.getElementById(id);
+  if(el.style.display === "none"){
+    el.style.display = "block";
+  } else {
+    el.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>

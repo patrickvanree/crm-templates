@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QA Checklist Template</title>
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#172B4D;
+      --muted:#6B778C;
+      --line:#DFE1E6;
+      --soft:#F4F5F7;
+      --soft2:#FAFBFC;
+      --link:#0052CC;
+      --radius:10px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+
+    .wrap{
+      max-width:1180px;
+      margin:0 auto;
+      padding:22px 18px 60px;
+    }
+
+    .title{
+      font-size:34px;
+      font-weight:750;
+      margin:8px 0 6px;
+      letter-spacing:-.3px;
+    }
+    .byline{
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:18px;
+    }
+
+    .section{
+      margin-top:22px;
+      border-top:1px solid var(--line);
+      padding-top:18px;
+    }
+    .section h2{
+      font-size:20px;
+      margin:0 0 10px;
+      font-weight:750;
+    }
+
+    details{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:#fff;
+      overflow:hidden;
+    }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding:12px 14px;
+      background:var(--soft2);
+      color:var(--muted);
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      user-select:none;
+    }
+    summary::-webkit-details-marker{display:none;}
+    .details-body{ padding:14px; background:#fff; }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fff;
+    }
+    th, td{
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      font-size:13px;
+      vertical-align:top;
+    }
+    th{
+      background:var(--soft);
+      color:var(--muted);
+      font-weight:700;
+      text-align:left;
+    }
+    tr:last-child td{ border-bottom:none; }
+
+    .hint{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:8px;
+    }
+    .block{
+      border:1px solid var(--line);
+      background:var(--soft2);
+      border-radius:var(--radius);
+      padding:16px;
+      margin-top:12px;
+    }
+    .block h3{
+      margin:0 0 10px;
+      font-size:14px;
+      color:var(--muted);
+      font-weight:700;
+      letter-spacing:.2px;
+      text-transform:none;
+    }
+
+    /* Small checklist helpers (optional, no extra colors) */
+    .cb{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .cb input{ width:16px; height:16px; }
+    .muted{ color:var(--muted); }
+  </style>
+</head>
+
+<body>
+<main class="wrap">
+  <h1 class="title">QA Checklist</h1>
+  <div class="byline">Pre-go-live checklist voor Selligent (Email/Journeys) & Airship (Push/In-App/Message Center)</div>
+
+  <!-- META -->
+  <section class="section">
+    <h2>0. Meta</h2>
+    <details open>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <tr><th style="width:30%;">Campagne / Journey naam</th><td></td></tr>
+          <tr><th>Markt</th><td>NL / BE / etc.</td></tr>
+          <tr><th>Formule</th><td>B2C / B2B / B2E</td></tr>
+          <tr><th>Kanalen</th><td>Email / Push / In-App / Message Center</td></tr>
+          <tr><th>Build owner</th><td></td></tr>
+          <tr><th>Reviewer (QA)</th><td></td></tr>
+          <tr><th>Go-live datum/tijd</th><td></td></tr>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- ALGEMEEN -->
+  <section class="section">
+    <h2>1. Algemeen (geldt voor alle kanalen)</h2>
+    <details open>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40%;">Check</th>
+              <th style="width:18%;">Status</th>
+              <th style="width:42%;">Notities / bewijs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Brief / Build spec is compleet en up-to-date</td>
+              <td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Doelgroep / segment klopt (inclusie & exclusie)</td>
+              <td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Suppressies toegepast (opt-outs, blacklists, control groups)</td>
+              <td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Deduplicatie (geen dubbele sends cross-channel)</td>
+              <td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Frequency cap / contact policy gecontroleerd</td>
+              <td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Planning / scheduling klopt (tijdzone, do-not-send window)</td>
+              <td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Tracking klaar (UTM, event tracking, naming conventions)</td>
+              <td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Testaccounts/seedlists/test devices zijn compleet</td>
+              <td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="hint">Tip: voeg screenshots/links toe in “Notities/bewijs”.</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- EMAIL (SELLIGENT) -->
+  <section class="section">
+    <h2>2. Email (Selligent)</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40%;">Check</th>
+              <th style="width:18%;">Status</th>
+              <th style="width:42%;">Notities / bewijs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>From name / From address / Reply-to correct</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Onderwerp + preheader correct (incl. personalisatie)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Afmeldlink werkt (en juiste taal/markt)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Links getest (alle CTA’s, tracking parameters)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Dynamic content regels getest (alle varianten)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Fallback content aanwezig (geen lege velden)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Rendering check (desktop/mobile, Outlook/Gmail waar relevant)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Afbeeldingen: alt-teksten, laadt correct, juiste afmetingen</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Deliverability basics (geen verboden woorden/te zware mail)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Testmail(s) naar seedlist verstuurd en beoordeeld</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+          </tbody>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- PUSH (AIRSHIP) -->
+  <section class="section">
+    <h2>3. Push Notification (Airship)</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40%;">Check</th>
+              <th style="width:18%;">Status</th>
+              <th style="width:42%;">Notities / bewijs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Targeting klopt (named users / tags / attributes)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Opt-in status gerespecteerd (geen send naar non-opt-in)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Titel + body correct (incl. personalisatie en fallback)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Deep link / destination werkt (en juiste app route)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Expiry / time-to-live (TTL) correct</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Sound / badge / notification options correct (indien gebruikt)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Test op devices (iOS/Android) uitgevoerd</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+          </tbody>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- IN-APP -->
+  <section class="section">
+    <h2>4. In-App Messaging (Airship)</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40%;">Check</th>
+              <th style="width:18%;">Status</th>
+              <th style="width:42%;">Notities / bewijs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Trigger voor in-app klopt (event / screen / app open)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Placement/format klopt (banner/modal/fullscreen)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Content + CTA’s correct (incl. fallback)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Dismiss behavior klopt (close/timeout)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Frequency cap / display rules correct</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Test in-app flows uitgevoerd (reproduceerbaar)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+          </tbody>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- MESSAGE CENTER -->
+  <section class="section">
+    <h2>5. Message Center (Airship)</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40%;">Check</th>
+              <th style="width:18%;">Status</th>
+              <th style="width:42%;">Notities / bewijs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Bericht verschijnt correct in Message Center</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Titel/preview/body correct (incl. personalisatie)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Deep link / CTA werkt</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Expiry/retention beleid klopt (vervallen/archiveren)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Duplicaten voorkomen (same message id / naming)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+          </tbody>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- CROSS-CHANNEL -->
+  <section class="section">
+    <h2>6. Cross-Channel Validatie</h2>
+    <details open>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40%;">Check</th>
+              <th style="width:18%;">Status</th>
+              <th style="width:42%;">Notities / bewijs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Kanaalprioriteit werkt (juiste volgorde, juiste fallback)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Exit bij conversie werkt (stop verdere stappen)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Wachttijden werken (geen te snelle opvolging)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Geen dubbele berichten bij meerdere triggers</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+            <tr><td>Rapportage meet alle stappen (per kanaal en totaal)</td><td><span class="cb"><input type="checkbox" /> OK</span> <span class="cb"><input type="checkbox" /> NOK</span></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="block">
+          <h3>Go/No-Go</h3>
+          <table>
+            <tr><th style="width:30%;">Resultaat</th><td>GO / NO-GO</td></tr>
+            <tr><th>Datum</th><td></td></tr>
+            <tr><th>Akkoord door</th><td></td></tr>
+            <tr><th>Opmerkingen</th><td style="height:60px;"></td></tr>
+          </table>
+        </div>
+
+      </div>
+    </details>
+  </section>
+
+</main>
+</body>
+</html>

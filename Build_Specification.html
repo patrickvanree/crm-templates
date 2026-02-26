@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Build Specification Template</title>
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#172B4D;
+      --muted:#6B778C;
+      --line:#DFE1E6;
+      --soft:#F4F5F7;
+      --soft2:#FAFBFC;
+      --link:#0052CC;
+      --radius:10px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+
+    .wrap{
+      max-width:1180px;
+      margin:0 auto;
+      padding:22px 18px 60px;
+    }
+
+    .title{
+      font-size:34px;
+      font-weight:750;
+      margin:8px 0 6px;
+      letter-spacing:-.3px;
+    }
+    .byline{
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:18px;
+    }
+
+    .section{
+      margin-top:22px;
+      border-top:1px solid var(--line);
+      padding-top:18px;
+    }
+    .section h2{
+      font-size:20px;
+      margin:0 0 10px;
+      font-weight:750;
+    }
+
+    details{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:#fff;
+      overflow:hidden;
+    }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding:12px 14px;
+      background:var(--soft2);
+      color:var(--muted);
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      user-select:none;
+    }
+    summary::-webkit-details-marker{display:none;}
+    .details-body{ padding:14px; background:#fff; }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fff;
+    }
+    th, td{
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      font-size:13px;
+      vertical-align:top;
+    }
+    th{
+      background:var(--soft);
+      color:var(--muted);
+      font-weight:700;
+      text-align:left;
+    }
+    tr:last-child td{ border-bottom:none; }
+
+    .hint{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:8px;
+    }
+
+    /* Optional: simple text block styling using existing palette */
+    .block{
+      border:1px solid var(--line);
+      background:var(--soft2);
+      border-radius:var(--radius);
+      padding:16px;
+    }
+    .block h3{
+      margin:0 0 10px;
+      font-size:14px;
+      color:var(--muted);
+      font-weight:700;
+      letter-spacing:.2px;
+      text-transform:none;
+    }
+  </style>
+</head>
+
+<body>
+<main class="wrap">
+  <h1 class="title">Build Specification</h1>
+  <div class="byline">Technische build-specificatie voor Selligent & Airship (Email / Push / In-App / Message Center)</div>
+
+  <!-- 1. OVERVIEW -->
+  <section class="section">
+    <h2>1. Overzicht</h2>
+    <details open>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <tr><th style="width:30%;">Naam</th><td></td></tr>
+          <tr><th>Doel</th><td></td></tr>
+          <tr><th>Type</th><td>Campaign / Journey / Trigger / Always-on</td></tr>
+          <tr><th>Markt</th><td>NL / BE / etc.</td></tr>
+          <tr><th>Formule</th><td>B2C / B2B / B2E</td></tr>
+          <tr><th>Owner</th><td></td></tr>
+          <tr><th>Scope kanalen</th><td>Email (Selligent), Push/In-App/Message Center (Airship)</td></tr>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- 2. TARGETING -->
+  <section class="section">
+    <h2>2. Targeting & Segmentatie</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <tr><th style="width:30%;">Audience definitie</th><td></td></tr>
+          <tr><th>Inclusiecriteria</th><td></td></tr>
+          <tr><th>Exclusiecriteria / suppressies</th><td></td></tr>
+          <tr><th>Deduplicatie regel</th><td>Bijv. 1 bericht per klant per 24 uur</td></tr>
+          <tr><th>Her-entry logica</th><td></td></tr>
+          <tr><th>Doelgroep schatting</th><td></td></tr>
+        </table>
+
+        <div class="hint">Tip: voeg pseudo-SQL of segmentregels hieronder toe (indien relevant).</div>
+        <div class="block" style="margin-top:12px;">
+          <h3>Pseudo-SQL / Segmentregels</h3>
+          <div class="hint">Plak hier query, audience rules, Airship tag logic, etc.</div>
+          <div style="height:60px;"></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 3. DATA & MAPPING -->
+  <section class="section">
+    <h2>3. Data, Velden & Mapping</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%;">Veld</th>
+              <th style="width:18%;">Bron</th>
+              <th style="width:12%;">Type</th>
+              <th style="width:25%;">Gebruik</th>
+              <th style="width:25%;">Fallback / Default</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td></td><td>Selligent / Airship / CDP</td><td>string</td><td>Personalisation</td><td></td></tr>
+            <tr><td></td><td></td><td>int</td><td>Segment</td><td></td></tr>
+            <tr><td></td><td></td><td>date</td><td>Decision</td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="hint">Voor Airship: noteer ook tags, attributes en events (custom events).</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 4. CONTENT SPECS -->
+  <section class="section">
+    <h2>4. Content Specificatie per Kanaal</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">Kanaal</th>
+              <th style="width:22%;">Element</th>
+              <th style="width:35%;">Specificatie</th>
+              <th style="width:25%;">Fallback</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Email</td><td>Subject</td><td></td><td></td></tr>
+            <tr><td>Email</td><td>Preheader</td><td></td><td></td></tr>
+            <tr><td>Email</td><td>Template / module refs</td><td></td><td></td></tr>
+            <tr><td>Push</td><td>Title</td><td></td><td></td></tr>
+            <tr><td>Push</td><td>Body</td><td></td><td></td></tr>
+            <tr><td>Push</td><td>Deep link / URL</td><td></td><td></td></tr>
+            <tr><td>In-App</td><td>Layout / placement</td><td></td><td></td></tr>
+            <tr><td>Message Center</td><td>Title / body</td><td></td><td></td></tr>
+            <tr><td>Message Center</td><td>Expiry / retention</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="hint">Tip: voeg contentvarianten toe voor A/B of personalisatie.</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 5. DECISIONING & RULES -->
+  <section class="section">
+    <h2>5. Decisioning, Business Rules & Fallbacks</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">Regel type</th>
+              <th style="width:52%;">Beschrijving</th>
+              <th style="width:30%;">Implementatie</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>IF/ELSE</td><td></td><td>Selligent node / Airship rule</td></tr>
+            <tr><td>Wachttijd</td><td></td><td></td></tr>
+            <tr><td>Frequency cap</td><td></td><td></td></tr>
+            <tr><td>Exit bij conversie</td><td></td><td></td></tr>
+            <tr><td>Dedup cross-channel</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="block" style="margin-top:12px;">
+          <h3>Edge cases</h3>
+          <div class="hint">Bijv. geen push opt-in, ontbrekende data, klant in meerdere segmenten, etc.</div>
+          <div style="height:60px;"></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 6. EXECUTION -->
+  <section class="section">
+    <h2>6. Executie & Scheduling</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <tr><th style="width:30%;">Startmoment</th><td></td></tr>
+          <tr><th>Frequentie</th><td>One-off / Daily / Weekly / Event-driven</td></tr>
+          <tr><th>Tijdzone</th><td></td></tr>
+          <tr><th>Throttling / send rate</th><td></td></tr>
+          <tr><th>Do-not-send windows</th><td></td></tr>
+          <tr><th>Seedlist / test devices</th><td></td></tr>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- 7. TRACKING -->
+  <section class="section">
+    <h2>7. Tracking, Logging & Analytics</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <tr><th style="width:30%;">UTM schema</th><td></td></tr>
+          <tr><th>Conversie definitie</th><td></td></tr>
+          <tr><th>Events (app/web)</th><td></td></tr>
+          <tr><th>Attributie window</th><td></td></tr>
+          <tr><th>Logging / audit</th><td></td></tr>
+        </table>
+
+        <div class="hint">Voor Airship: noteer ook reporting dashboards / message identifiers / named users.</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 8. QA & RELEASE -->
+  <section class="section">
+    <h2>8. QA, Acceptatie & Release</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <tr><th style="width:30%;">Testscenario’s</th><td></td></tr>
+          <tr><th>Testaccounts / testdevices</th><td></td></tr>
+          <tr><th>Acceptatiecriteria</th><td></td></tr>
+          <tr><th>Go/No-go</th><td></td></tr>
+          <tr><th>Rollback plan</th><td></td></tr>
+        </table>
+      </div>
+    </details>
+  </section>
+
+</main>
+</body>
+</html>

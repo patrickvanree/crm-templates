@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cross-Channel Journey Template</title>
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#172B4D;
+      --muted:#6B778C;
+      --line:#DFE1E6;
+      --soft:#F4F5F7;
+      --soft2:#FAFBFC;
+      --link:#0052CC;
+      --radius:10px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+
+    .wrap{
+      max-width:1180px;
+      margin:0 auto;
+      padding:22px 18px 60px;
+    }
+
+    .title{
+      font-size:34px;
+      font-weight:750;
+      margin:8px 0 6px;
+      letter-spacing:-.3px;
+    }
+    .byline{
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:18px;
+    }
+
+    .section{
+      margin-top:22px;
+      border-top:1px solid var(--line);
+      padding-top:18px;
+    }
+    .section h2{
+      font-size:20px;
+      margin:0 0 10px;
+      font-weight:750;
+    }
+
+    details{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:#fff;
+      overflow:hidden;
+    }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding:12px 14px;
+      background:var(--soft2);
+      color:var(--muted);
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      user-select:none;
+    }
+    summary::-webkit-details-marker{display:none;}
+    .details-body{ padding:14px; background:#fff; }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fff;
+    }
+    th, td{
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      font-size:13px;
+      vertical-align:top;
+    }
+    th{
+      background:var(--soft);
+      color:var(--muted);
+      font-weight:700;
+      text-align:left;
+    }
+    tr:last-child td{ border-bottom:none; }
+
+    .hint{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:8px;
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+  <h1 class="title">Cross-Channel Journey Template</h1>
+  <div class="byline">Voor omnichannel journeys via Selligent & Airship</div>
+
+  <!-- BASIS -->
+  <section class="section">
+    <h2>1. Journey Basisinformatie</h2>
+    <details open>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%">Journey naam</th><td></td></tr>
+          <tr><th>Doel</th><td></td></tr>
+          <tr><th>Type</th><td>Lifecycle / Triggered / Batch / Always-on</td></tr>
+          <tr><th>Markt</th><td>NL / BE / etc.</td></tr>
+          <tr><th>Formule</th><td>B2C / B2B / B2E</td></tr>
+          <tr><th>Journey owner</th><td></td></tr>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- ENTRY -->
+  <section class="section">
+    <h2>2. Entry & Trigger</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%">Entry event</th><td>Bijv. purchase_event / app_install / signup</td></tr>
+          <tr><th>Databron</th><td>Selligent / Airship event / CDP</td></tr>
+          <tr><th>Entry criteria</th><td></td></tr>
+          <tr><th>Her-entry toegestaan?</th><td>Ja / Nee + voorwaarden</td></tr>
+          <tr><th>Uitsluitingen</th><td></td></tr>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- FLOW OVERVIEW -->
+  <section class="section">
+    <h2>3. Journey Flow Overzicht</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Stap</th>
+              <th>Kanaal</th>
+              <th>Trigger / Voorwaarde</th>
+              <th>Wachttijd</th>
+              <th>Content referentie</th>
+              <th>KPI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Email</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>2</td><td>Push</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>3</td><td>In-App</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>4</td><td>Message Center</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="hint">
+          Gebruik dit overzicht als build-handleiding voor de journey configuratie.
+        </div>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- DECISION LOGIC -->
+  <section class="section">
+    <h2>4. Beslislogica & Kanaalstrategie</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%">Kanaal prioriteit</th><td>Bijv. Push → Email → Message Center</td></tr>
+          <tr><th>Fallback logica</th><td>Wat gebeurt er bij geen open / geen klik?</td></tr>
+          <tr><th>Exit bij conversie</th><td>Ja / Nee + hoe?</td></tr>
+          <tr><th>Frequency cap</th><td></td></tr>
+          <tr><th>Contact policy</th><td></td></tr>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- PERSONALISATIE -->
+  <section class="section">
+    <h2>5. Personalisation & Data</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%">Datavelden gebruikt</th><td></td></tr>
+          <tr><th>Dynamic content regels</th><td></td></tr>
+          <tr><th>Realtime events</th><td></td></tr>
+          <tr><th>Fallback waarden</th><td></td></tr>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- MONITORING -->
+  <section class="section">
+    <h2>6. Monitoring & Optimalisatie</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%">Belangrijkste KPI</th><td></td></tr>
+          <tr><th>Rapportage frequentie</th><td>Wekelijks / Maandelijks</td></tr>
+          <tr><th>A/B test mogelijk?</th><td>Ja / Nee + beschrijving</td></tr>
+          <tr><th>Optimalisatie momenten</th><td></td></tr>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+</main>
+</body>
+</html>

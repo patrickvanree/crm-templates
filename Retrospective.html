@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Retrospective Template</title>
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#172B4D;
+      --muted:#6B778C;
+      --line:#DFE1E6;
+      --soft:#F4F5F7;
+      --soft2:#FAFBFC;
+      --link:#0052CC;
+      --radius:10px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+
+    .wrap{
+      max-width:1180px;
+      margin:0 auto;
+      padding:22px 18px 60px;
+    }
+
+    .title{
+      font-size:34px;
+      font-weight:750;
+      margin:8px 0 6px;
+      letter-spacing:-.3px;
+    }
+    .byline{
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:18px;
+    }
+
+    .section{
+      margin-top:22px;
+      border-top:1px solid var(--line);
+      padding-top:18px;
+    }
+    .section h2{
+      font-size:20px;
+      margin:0 0 10px;
+      font-weight:750;
+    }
+
+    details{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:#fff;
+      overflow:hidden;
+    }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding:12px 14px;
+      background:var(--soft2);
+      color:var(--muted);
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      user-select:none;
+    }
+    summary::-webkit-details-marker{display:none;}
+    .details-body{ padding:14px; background:#fff; }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fff;
+    }
+    th, td{
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      font-size:13px;
+      vertical-align:top;
+    }
+    th{
+      background:var(--soft);
+      color:var(--muted);
+      font-weight:700;
+      text-align:left;
+    }
+    tr:last-child td{ border-bottom:none; }
+
+    .hint{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:8px;
+    }
+    .block{
+      border:1px solid var(--line);
+      background:var(--soft2);
+      border-radius:var(--radius);
+      padding:16px;
+      margin-top:12px;
+    }
+    .block h3{
+      margin:0 0 10px;
+      font-size:14px;
+      color:var(--muted);
+      font-weight:700;
+      letter-spacing:.2px;
+      text-transform:none;
+    }
+  </style>
+</head>
+
+<body>
+<main class="wrap">
+
+  <h1 class="title">Retrospective</h1>
+  <div class="byline">Evaluatie template voor campagnes/journeys in Selligent & Airship (Email / Push / In-App / Message Center)</div>
+
+  <!-- META -->
+  <section class="section">
+    <h2>1. Basisinformatie</h2>
+    <details open>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <tr><th style="width:30%;">Campagne / Journey</th><td></td></tr>
+          <tr><th>Doel</th><td></td></tr>
+          <tr><th>Markt</th><td>NL / BE / etc.</td></tr>
+          <tr><th>Formule</th><td>B2C / B2B / B2E</td></tr>
+          <tr><th>Kanalen</th><td>Email / Push / In-App / Message Center</td></tr>
+          <tr><th>Live periode</th><td>Van … t/m …</td></tr>
+          <tr><th>Owner</th><td></td></tr>
+          <tr><th>Deelnemers retro</th><td></td></tr>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- DOELSTELLINGEN -->
+  <section class="section">
+    <h2>2. Doelen & Resultaten (KPI vs Target)</h2>
+    <details open>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">KPI</th>
+              <th style="width:18%;">Target</th>
+              <th style="width:18%;">Resultaat</th>
+              <th style="width:18%;">Verschil</th>
+              <th style="width:18%;">Opmerking</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Primary KPI</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Secondary KPI</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Guardrail (unsubscribe/spam/churn)</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="hint">Tip: voeg absolute aantallen toe (bereik, clicks, omzet, app opens) naast rates.</div>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- PERFORMANCE PER KANAAL -->
+  <section class="section">
+    <h2>3. Performance per kanaal</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">Kanaal</th>
+              <th style="width:14%;">Bereik</th>
+              <th style="width:14%;">Open/View</th>
+              <th style="width:14%;">Click/Action</th>
+              <th style="width:14%;">Conversie</th>
+              <th style="width:26%;">Opmerking / Insight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Email (Selligent)</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Push (Airship)</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>In-App (Airship)</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Message Center (Airship)</td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- SEGMENT / DOELGROEP -->
+  <section class="section">
+    <h2>4. Doelgroep & Segment learnings</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%;">Segment(en) gebruikt</th><td></td></tr>
+          <tr><th>Wat viel op per segment?</th><td></td></tr>
+          <tr><th>Uitsluitingen / suppressies effect</th><td></td></tr>
+          <tr><th>Frequency cap effect</th><td></td></tr>
+        </table>
+
+        <div class="block">
+          <h3>Datakwaliteit / targeting issues</h3>
+          <div class="hint">Bijv. verkeerde doelgroep, ontbrekende velden, inconsistent opt-in, device mapping issues, etc.</div>
+          <div style="height:70px;"></div>
+        </div>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- CONTENT -->
+  <section class="section">
+    <h2>5. Content learnings</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%;">Wat werkte goed?</th><td></td></tr>
+          <tr><th>Wat werkte minder?</th><td></td></tr>
+          <tr><th>Personalisation/dynamic content effect</th><td></td></tr>
+          <tr><th>Timing effect</th><td></td></tr>
+        </table>
+
+        <div class="hint">Tip: noteer subject learnings (email) en copy learnings (push/in-app).</div>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section">
+    <h2>6. Proces & samenwerking</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%;">Wat ging goed?</th><td></td></tr>
+          <tr><th>Wat ging fout / risico's?</th><td></td></tr>
+          <tr><th>QA / testproces</th><td></td></tr>
+          <tr><th>Documentatie compleet?</th><td>Ja / Nee + wat ontbreekt</td></tr>
+        </table>
+
+        <div class="block">
+          <h3>Incidenten / afwijkingen</h3>
+          <div class="hint">Bijv. verkeerde segmentatie, broken deep link, verkeerde UTM, dubbele send, etc.</div>
+          <div style="height:70px;"></div>
+        </div>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- ACTIONS -->
+  <section class="section">
+    <h2>7. Acties & vervolg</h2>
+    <details open>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:8%;">#</th>
+              <th style="width:42%;">Actie</th>
+              <th style="width:20%;">Eigenaar</th>
+              <th style="width:15%;">Deadline</th>
+              <th style="width:15%;">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td></td><td></td><td></td><td>Open / In progress / Done</td></tr>
+            <tr><td>2</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>3</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="block">
+          <h3>Next experiment ideeën</h3>
+          <div class="hint">Welke hypotheses testen we hierna? (subject, timing, kanaalprioriteit, frequency cap, etc.)</div>
+          <div style="height:70px;"></div>
+        </div>
+
+      </div>
+    </details>
+  </section>
+
+</main>
+</body>
+</html>

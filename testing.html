@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>A/B Test Template</title>
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#172B4D;
+      --muted:#6B778C;
+      --line:#DFE1E6;
+      --soft:#F4F5F7;
+      --soft2:#FAFBFC;
+      --link:#0052CC;
+      --radius:10px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+
+    .wrap{
+      max-width:1180px;
+      margin:0 auto;
+      padding:22px 18px 60px;
+    }
+
+    .title{
+      font-size:34px;
+      font-weight:750;
+      margin:8px 0 6px;
+      letter-spacing:-.3px;
+    }
+    .byline{
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:18px;
+    }
+
+    .section{
+      margin-top:22px;
+      border-top:1px solid var(--line);
+      padding-top:18px;
+    }
+    .section h2{
+      font-size:20px;
+      margin:0 0 10px;
+      font-weight:750;
+    }
+
+    details{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:#fff;
+      overflow:hidden;
+    }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding:12px 14px;
+      background:var(--soft2);
+      color:var(--muted);
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      user-select:none;
+    }
+    summary::-webkit-details-marker{display:none;}
+    .details-body{ padding:14px; background:#fff; }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fff;
+    }
+    th, td{
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      font-size:13px;
+      vertical-align:top;
+    }
+    th{
+      background:var(--soft);
+      color:var(--muted);
+      font-weight:700;
+      text-align:left;
+    }
+    tr:last-child td{ border-bottom:none; }
+
+    .hint{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:8px;
+    }
+    .block{
+      border:1px solid var(--line);
+      background:var(--soft2);
+      border-radius:var(--radius);
+      padding:16px;
+      margin-top:12px;
+    }
+    .block h3{
+      margin:0 0 10px;
+      font-size:14px;
+      color:var(--muted);
+      font-weight:700;
+      letter-spacing:.2px;
+      text-transform:none;
+    }
+  </style>
+</head>
+
+<body>
+<main class="wrap">
+
+  <h1 class="title">A/B Test</h1>
+  <div class="byline">Template voor experimenten in Email (Selligent) en Push/In-App/Message Center (Airship)</div>
+
+  <!-- META -->
+  <section class="section">
+    <h2>1. Basisinformatie</h2>
+    <details open>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <tr><th style="width:30%;">Experiment naam</th><td></td></tr>
+          <tr><th>Campagne / Journey</th><td></td></tr>
+          <tr><th>Markt</th><td>NL / BE / etc.</td></tr>
+          <tr><th>Formule</th><td>B2C / B2B / B2E</td></tr>
+          <tr><th>Kanaal</th><td>Email / Push / In-App / Message Center</td></tr>
+          <tr><th>Owner</th><td></td></tr>
+          <tr><th>Startdatum</th><td></td></tr>
+          <tr><th>Einddatum</th><td></td></tr>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- HYPOTHESE -->
+  <section class="section">
+    <h2>2. Hypothese</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <tr><th style="width:30%;">Hypothese</th><td></td></tr>
+          <tr><th>Waarom verwachten we effect?</th><td></td></tr>
+          <tr><th>Risico’s / trade-offs</th><td></td></tr>
+        </table>
+        <div class="hint">Voorbeeld: “Een kortere push tekst verhoogt open rate omdat …”</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- VARIANTEN -->
+  <section class="section">
+    <h2>3. Variants (A vs B)</h2>
+    <details open>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:15%;">Variant</th>
+              <th style="width:35%;">Wat verandert er?</th>
+              <th style="width:25%;">Content / instelling</th>
+              <th style="width:25%;">Opmerking</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>A (control)</td><td></td><td></td><td></td></tr>
+            <tr><td>B (challenger)</td><td></td><td></td><td></td></tr>
+            <tr><td>C (optioneel)</td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="hint">
+          Tip: verander bij voorkeur 1 ding tegelijk (subject óf timing óf kanaalprioriteit).
+        </div>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- TARGETING -->
+  <section class="section">
+    <h2>4. Doelgroep & Randomisatie</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <tr><th style="width:30%;">Target segment</th><td></td></tr>
+          <tr><th>Uitsluitingen</th><td></td></tr>
+          <tr><th>Traffic split</th><td>50/50 (voorbeeld)</td></tr>
+          <tr><th>Randomisatie methode</th><td>Selligent split / Airship experiment / custom</td></tr>
+          <tr><th>Minimum sample size</th><td></td></tr>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- KPI'S -->
+  <section class="section">
+    <h2>5. KPI’s & Succescriteria</h2>
+    <details open>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <tr><th style="width:30%;">Primary KPI</th><td></td></tr>
+          <tr><th>Secondary KPI</th><td></td></tr>
+          <tr><th>Guardrail metrics</th><td>Bijv. unsubscribe, spam complaints, churn</td></tr>
+          <tr><th>Succescriteria</th><td>Bijv. +X% uplift t.o.v. A</td></tr>
+          <tr><th>Statistische eis</th><td>Confidence level / p-value (indien gebruikt)</td></tr>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- IMPLEMENTATIE -->
+  <section class="section">
+    <h2>6. Implementatie details</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+        <table>
+          <tr><th style="width:30%;">Tooling</th><td>Selligent / Airship</td></tr>
+          <tr><th>UTM / tracking setup</th><td></td></tr>
+          <tr><th>Event/Conversion definitie</th><td></td></tr>
+          <tr><th>Test accounts/devices</th><td></td></tr>
+          <tr><th>Edge cases</th><td></td></tr>
+        </table>
+
+        <div class="block">
+          <h3>QA checks voor dit experiment</h3>
+          <div class="hint">Bijv. correcte split, correcte reporting, content per variant klopt, etc.</div>
+          <div style="height:60px;"></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- RESULTATEN -->
+  <section class="section">
+    <h2>7. Resultaten & Learning</h2>
+    <details open>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">Metric</th>
+              <th style="width:20%;">Variant A</th>
+              <th style="width:20%;">Variant B</th>
+              <th style="width:20%;">Variant C</th>
+              <th style="width:22%;">Conclusie</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Primary KPI</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Secondary KPI</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>Guardrail</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="block">
+          <h3>Conclusie</h3>
+          <table>
+            <tr><th style="width:30%;">Winnaar</th><td>A / B / C / Inconclusive</td></tr>
+            <tr><th>Besluit</th><td>Doorvoeren / Herhalen / Stoppen</td></tr>
+            <tr><th>Learning</th><td style="height:70px;"></td></tr>
+            <tr><th>Next action</th><td style="height:70px;"></td></tr>
+          </table>
+        </div>
+
+      </div>
+    </details>
+  </section>
+
+</main>
+</body>
+</html>

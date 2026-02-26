@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CRM Campaign Brief</title>
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#172B4D;
+      --muted:#6B778C;
+      --line:#DFE1E6;
+      --soft:#F4F5F7;
+      --soft2:#FAFBFC;
+      --link:#0052CC;
+      --radius:10px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+
+    .topbar{
+      height:56px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      padding:0 18px;
+      gap:12px;
+      background:linear-gradient(#f7fff8,#f0fff4);
+    }
+    .pill{
+      width:44px;height:18px;border-radius:999px;background:#2E7D32;
+      display:inline-flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:700;font-size:11px;letter-spacing:.3px;
+    }
+    .btn{
+      height:34px;
+      padding:0 12px;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:8px;
+      font-weight:600;
+      color:var(--ink);
+      cursor:pointer;
+    }
+    .btn.primary{
+      background:#0052CC;
+      color:#fff;
+      border-color:#0052CC;
+    }
+
+    .wrap{
+      max-width:1180px;
+      margin:0 auto;
+      padding:22px 18px 60px;
+    }
+
+    .title{
+      font-size:34px;
+      font-weight:750;
+      margin:8px 0 6px;
+      letter-spacing:-.3px;
+    }
+    .byline{
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:18px;
+    }
+
+    .section{
+      margin-top:22px;
+      border-top:1px solid var(--line);
+      padding-top:18px;
+    }
+    .section h2{
+      font-size:20px;
+      margin:0 0 10px;
+      font-weight:750;
+    }
+
+    details{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:#fff;
+      overflow:hidden;
+    }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding:12px 14px;
+      background:var(--soft2);
+      color:var(--muted);
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      user-select:none;
+    }
+    summary::-webkit-details-marker{display:none;}
+    .details-body{ padding:14px; background:#fff; }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fff;
+    }
+    th, td{
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      font-size:13px;
+      vertical-align:top;
+    }
+    th{
+      background:var(--soft);
+      color:var(--muted);
+      font-weight:700;
+      text-align:left;
+    }
+    tr:last-child td{ border-bottom:none; }
+
+    .hint{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:8px;
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+  <h1 class="title">CRM Campaign Brief</h1>
+  <div class="byline">Template voor Email (Selligent) & Push/In-App (Airship)</div>
+
+  <!-- BASISINFORMATIE -->
+  <section class="section">
+    <h2>1. Basisinformatie</h2>
+    <details open>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%">Campagnenaam</th><td></td></tr>
+          <tr><th>Type</th><td>Always-on / Ad-hoc / Triggered / Journey</td></tr>
+          <tr><th>Markt</th><td>NL / BE / etc.</td></tr>
+          <tr><th>Formule</th><td>B2C / B2B / B2E</td></tr>
+          <tr><th>Kanaal</th><td>Email / Push / In-app / Message Center / Cross-channel</td></tr>
+          <tr><th>Campagne eigenaar</th><td></td></tr>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- DOELSTELLING -->
+  <section class="section">
+    <h2>2. Doelstelling & KPI</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%">Primair doel</th><td></td></tr>
+          <tr><th>Secundair doel</th><td></td></tr>
+          <tr><th>Belangrijkste KPI</th><td>Open rate / CTR / Conversie / Revenue / App open</td></tr>
+          <tr><th>Succescriteria</th><td></td></tr>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- DOELGROEP -->
+  <section class="section">
+    <h2>3. Doelgroep & Segmentatie</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%">Segment beschrijving</th><td></td></tr>
+          <tr><th>Inclusiecriteria</th><td></td></tr>
+          <tr><th>Exclusiecriteria</th><td></td></tr>
+          <tr><th>Databron</th><td>Selligent lijst / SQL / CDP / Airship tags</td></tr>
+          <tr><th>Geschatte doelgroep grootte</th><td></td></tr>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- JOURNEY LOGICA -->
+  <section class="section">
+    <h2>4. Journey & Kanaalstrategie</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%">Trigger</th><td></td></tr>
+          <tr><th>Entry criteria</th><td></td></tr>
+          <tr><th>Exit criteria</th><td></td></tr>
+          <tr><th>Kanaal prioriteit</th><td>Push → Email → Message Center (voorbeeld)</td></tr>
+          <tr><th>Fallback strategie</th><td></td></tr>
+          <tr><th>Wachttijden</th><td></td></tr>
+          <tr><th>Frequency cap</th><td></td></tr>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- CONTENT -->
+  <section class="section">
+    <h2>5. Content & Personalisation</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%">Email onderwerpregel</th><td></td></tr>
+          <tr><th>Preheader</th><td></td></tr>
+          <tr><th>Push titel</th><td></td></tr>
+          <tr><th>Push body</th><td></td></tr>
+          <tr><th>In-app variant</th><td></td></tr>
+          <tr><th>Message Center tekst</th><td></td></tr>
+          <tr><th>Dynamic content regels</th><td></td></tr>
+          <tr><th>Personalisation velden</th><td></td></tr>
+          <tr><th>Fallback content</th><td></td></tr>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- TRACKING -->
+  <section class="section">
+    <h2>6. Tracking & Meting</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%">UTM tagging</th><td></td></tr>
+          <tr><th>Conversie event</th><td></td></tr>
+          <tr><th>App event tracking</th><td></td></tr>
+          <tr><th>Rapportage eigenaar</th><td></td></tr>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- PLANNING -->
+  <section class="section">
+    <h2>7. Planning</h2>
+    <details>
+      <summary>Klik hier om uit te vouwen</summary>
+      <div class="details-body">
+
+        <table>
+          <tr><th style="width:30%">Content oplevering</th><td></td></tr>
+          <tr><th>Testmoment</th><td></td></tr>
+          <tr><th>Go-live datum</th><td></td></tr>
+          <tr><th>Evaluatiemoment</th><td></td></tr>
+        </table>
+
+      </div>
+    </details>
+  </section>
+
+</main>
+</body>
+</html>
